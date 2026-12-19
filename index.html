@@ -241,5 +241,10 @@
 <audio id="lecteur-son" src="ambiance.wav" loop></audio><audio id="lecteur-lofi" src="lofi-focus.mp3" loop></audio>
 <script src ="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="app.js"></script>
+<script>
+    if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('sw.js');
+    }
+</script>
 </body>
 </html>
