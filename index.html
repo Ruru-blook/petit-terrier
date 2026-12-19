@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#e87a3e">
+    <link rel="apple-touch-icon" href="icone-renard.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Petit Terrier - Agenda & Focus</title>
+    <link rel="Stylesheet" href="style.css">
+</head>
+<body>
+    <button id="btn-son" onclick="basculerSon()">Ambiance</button>
+    <div id="mini-pomodoro">25:00</div>
+    <section id="ecran-cours" class="ecran actif">
+        <header class="entete-page">
+            <h1>Te revoilà petit renard !</h1>
+            <p><em>Tu viens voir ce que tu as aujourd'hui ?</em></p>
+        </header>
+        <h3>Ma Journée</h3>
+        <div class="contenu">
+            <div class="entete-calendrier">
+                <button onclick="changerJour(-1)"><</button>
+                <h4 id="titre-jour"></h4>
+                <button onclick="changerJour(1)">></button>
+            </div>
+            <div id="zone-toute-journee"></div>
+            <div id="grille-jour"></div>
+            <h5 id="heure-selectionnee">Selectionne une heure</h5>
+                <div class="carte-formulaire">
+                    <input type="text" id="evn-titre" placeholder="Un ajout de dernière minute ?">
+                    <select id="champ-categorie">
+                        <option value="Devoir">Devoir</option>
+                        <option value="Tâche">Tâche</option>
+                    </select>
+                    <input type="time" id="evn-heure">
+                    <input type="time" id="evn-heure-fin"><br> 
+                    <label><input type="checkbox" id="evn-toute-journee" onchange="basculerTouteJournee()">Toute la journée</label>
+                    <input type="text" id="lieu" placeholder="Où ?">
+                    <input type="text" id="notes" placeholder="Quelque chose à ajouter ?"><br>
+                    <button onclick="ajouterEvenementaujourdHui()">Ajouter</button>
+                    <div id="'vue-journee"></div>
+                </div>
+        </div>
+    </section>
+
+    <section id="ecran-taches" class="ecran">
+        <header class="entete-page">
+            <h1>Ta liste de tâches et de devoirs</h1>
+            <p><em>Que te reste-t-il à faire ?</em></p>
+        </header>
+        <div class="contenu">
+            <h3>Mes tâches et devoirs?</h3>
+            <div class="carte-formulaire">
+                <input type="text" id="champ-titre" placeholder="Titre du devoir ou RDV">
+                <select id="champ-categorie">
+                    <option value="Devoir">Devoir</option>
+                    <option value="RDV">RDV </option>
+                </select>
+                <select id="champ-difficulte">
+                    <option value="facile"> Facile (+10 xp / +5 pièces)</option>
+                    <option value="moyen">Moyen (+20xp / +10 pièces)</option>
+                    <option value="difficile">Difficile (+30xp / +15 pièces)</option>
+                </select>
+                <input type="date" id ="champ-date">
+                <input type="text" id ="champ-lieu" placeholder="lieu (facultatif)"><br>
+                <button onclick="ajouterTache()">Ajouter</button>
+            </div>
+            <ul id="liste-taches"></ul>
+        </div>
+    </section>
+
+    <section id="ecran-pomodoro" class="ecran">
+        <header class="entete-page">
+            <h1>Ton pomodoro pour te concentrer</h1>
+            <p><em>Besoin de te concentrer ?</em></p>
+        </header>
+        <div class="contenu">
+            <div class="carte-pomodoro">
+                <label for="Pomodoro-minutes">Durée de la session:</label>
+                <input type="number" id="pomodoro-minutes" value="25" min ="1" max="240"><br>
+                <label for="choix-musique">Ambiance pendant la session:</label>
+                <select id="choix-musique">
+                    <option value="aucune">Silence</option>
+                    <option value="lofi-focus.mp3">Musique focus</option>
+                </select>
+                <div id="affichage-chrono">25:00</div>
+                <button onclick="commencer()">Commencer</button>
+                <button onclick="mettreEnPause()">Pause</button>
+                <button onclick="arrêter()">Arrêter</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="ecran-calendrier" class="ecran">
+        <header class="entete-page">
+            <h1>Ton calendrier du mois</h1>
+            <p><em>Quel est ton planning du moment ?</em></p>
+        </header>
+        <div class="contenu">
+            <div class="entete-calendrier">
+                <button onclick="changerMois(-1)"><</button>
+                <h3 id="titre-mois"></h3>
+                <button onclick="changerMois(1)">></button>
+            </div>
+            <div class="jours-semaine">
+                <span>Lundi</span><span>Mardi</span><span>Mercredi</span><span>Jeudi</span><span>Vendredi</span><span>Samedi</span><span>Dimanche</span>
+            </div>
+            <div id="grille-calendrier"></div>
+            <h4 id="date-selectionnee">Sélectionne un Jour</h4>
+            <div class="carte-formulaire">
+                <input type="text" id="cours-titre" placeholder="Intitulé">
+                 <select id="champ-categorie">
+                    <option value="Devoir">Devoir</option>
+                    <option value="RDV">RDV </option>
+                </select>
+                <input type="time" id="cours-heure" step = "900">
+                <input type="text" id="lieucalendrier" placeholder="Amphi A..."><br>
+                <button onclick="ajouterEvenementJour()">Ajouter au calendrier</button>  
+            </div>
+            <ul id="liste-evenements-jour"></ul>
+        </div>
+    </section>
+
+    <section id="ecran-rdv" class="ecran">
+        <header class="entete-page">
+            <h1>Tes rendez-vous médicaux</h1>
+            <p><em>Quel est ton prochain rdv ? Quand ? à quelle heure ? Où ?</em></p>
+        </header>
+        <div class="contenu">
+            <div class="carte-formulaire">
+                <input type="text" id="rdv-titre" placeholder="Quel est le motif du rendez-vous ?">
+                <select id ="rdv-categorie">
+                    <option value="Médical">Médical</option>
+                    <option value="Professionnel">Pro</option>
+                    <option value="Potes">Potes</option>
+                    <option value="Etudes">Etudes</option>
+                </select>
+                <input type="date" id="rdv-date">
+                <input type="time" id="rdv-heure" step="900">
+                <input type="time" id="rdv-heure-fin"><br>
+                <label><input type="checkbox" id="rdv-toute-journee" onchange="basculerHeures('rdv-toute-journee', 'rdv-heure', 'rdv-heure-fin')"> Toute la journée</label><br>
+                <input text="lieu" id="rdv-lieu" placeholder="Où dois-tu aller pour te rendre à ton rendez-vous ?">
+                <input text="notes" id="rdv-notes" placeholder="Que dois-tu ramener pour ce rendez-vous ? Que dois-tu demander ?"><br>
+                <button onclick="ajouterRDV()">Ajouter RDV</button>
+            </div>
+            <h3>Mes rendez-vous</h3>
+            <div id="liste-rdv-chronologique"></div>
+            <ul id=""liste-rdv></ul>
+        </div>
+    </section>
+
+    <section id="ecran-profil" class="ecran">
+        <header class="entete-page">
+            <div class="ligne-titre-profil">
+                <h1>Ton petit terrier et ton trésor</h1>
+                <p><em>Où en es-tu dans ta progression ?</em></p>
+            </div>
+        </header>
+        <div class="contenu">
+            <h3>Ma progression</h3>
+            <div class="carte-xp">
+                <div class="info-xp">
+                    <p>Niveau <span id="texte-niveau">1</span></p>
+                    <p><span id="texte-xp">0</span>/ 100 XP</p>
+                </div>
+                <div class="barre-fond">
+                    <div id="barre-remplissage"></div>
+                </div>
+            </div>
+            <h3>Mes pièces: <span id="texte-pieces">0</span></h3>
+            <div class="boutique">
+                <h4>Petites récompenses</h4><br>
+                <div class="carte-recompense">
+                    <img src="Movie.jpg" alt="Choix du film/jeu">
+                    <p>Joker "Choix du film/jeu"</p>
+                    <button onclick="ObtenirRecompense('Choix', 10)">Acheter</button>
+                </div>
+                <div class="carte-recompense">
+                    <img src="Massage.jpg" alt="Massage">
+                    <p>Massage de 10 minutes></p>
+                    <button onclick="ObtenirRecompense('Massage', 20)">Acheter</button>
+                </div>
+                <div class="carte-recompense">
+                    <img src="Breakfast.jpg" alt="Petit déjeuner">
+                    <p>Petit déjeuner</p>
+                    <button onclick="ObtenirRecompense('Petit-dej', 25)">Acheter</button>
+                </div>
+                <div class="carte-recompense">
+                    <img src="Snack.jpg" alt="Snack Maison">
+                    <p>Snack maison</P>
+                    <button onclick= "ObtenirRecompense('Snack', 30)">Acheter</button>
+                </div>
+                <div class="carte-recompense">
+                    <img src="Boisson.jpg" alt="Boisson maison">
+                    <p>Boisson maison</p>
+                    <button onclick="ObtenirRecompense('Boisson', 30)">Acheter</button>
+                </div><br>
+                <h4>Récompenses intermédiaires</h4><br>
+                <div class="carte-recompense">
+                    <img src="Gâteau.jpg" alt="Gâteau entier">
+                    <p>Gâteau entier</p>
+                    <button onclick="ObtenirRecompense('Gâteau', 50)">Acheter</button>
+                </div>
+                <div class="carte-recompense">
+                    <img src="Repas.jpg" alt="Repas sur mesure">
+                    <p>Repas sur mesure</p>
+                    <button onclick="ObtenirRecompense('Repas', 60)">Acheter</button>
+                </div>
+                <h4>Grosses récompenses</h4><br>
+                <div class="carte-recompense">
+                    <img src="Soirée.jpg" alt="Soirée spéciale">
+                    <p>Soirée spéciale</p>
+                    <button onclick="ObtenirRecompense('Soirée', 90)">Acheter</button>
+                </div><br>
+                <h4>Récompenses bonus</h4><br>
+                <div class="carte-recompense">
+                    <img src="Peluche.jpg" alt="Amigurumi">
+                    <p>Amigurumi</p>
+                    <button onclick="ObtenirRecompense('Peluche', 500)">Acheter</button>
+                </div>
+                <div class="carte-recompense">
+                    <img src="Couverture.jpg" alt="Couverture en crochet">
+                    <p>Couverture en crochet</p>
+                    <button onclick="ObtenirRecompense('Couverture', 1000)">Acheter</button>
+                </div>
+            </div>
+            <ul id="liste-achats"></ul>
+        </div>
+        <button onclick="window.location.reload(true)" style="margin-top: 20px; font-size: 12px;">Actualiser l'application</button>
+    </section>
+
+    <nav class="barre-bas">
+        <button onclick="changerEcran('ecran-cours', this)" class="nav-btn actif">Journée</button>
+        <button onclick="changerEcran('ecran-taches', this)" class="nav-btn">Tâches</button>
+        <button onclick="changerEcran('ecran-pomodoro', this)" class="nav-btn">Pomodoro</button>
+        <button onclick="changerEcran('ecran-calendrier', this)" class="nav-btn">Calendrier</button>
+        <button onclick="changerEcran('ecran-rdv', this)" class="nav-btn">Mes RDVS</button>
+        <button onclick="changerEcran('ecran-profil', this)" class="nav-btn">Profil</button>
+    </nav>
+<audio id="lecteur-son" src="ambiance.wav" loop></audio><audio id="lecteur-lofi" src="lofi-focus.mp3" loop></audio>
+<script src ="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="app.js"></script>
+</body>
+</html>
