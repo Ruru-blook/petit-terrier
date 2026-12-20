@@ -58,9 +58,9 @@
                     <option value="RDV">RDV </option>
                 </select>
                 <select id="champ-difficulte">
-                    <option value="facile"> Facile (+10 xp / +5 pièces)</option>
-                    <option value="moyen">Moyen (+20xp / +10 pièces)</option>
-                    <option value="difficile">Difficile (+30xp / +15 pièces)</option>
+                    <option value="facile"> Facile (+ 5xp / + 2 pièces)</option>
+                    <option value="moyen">Moyen (+ 10xp / + 5 pièces)</option>
+                    <option value="difficile">Difficile (+ 15xp / + 10 pièces)</option>
                 </select>
                 <input type="date" id ="champ-date">
                 <input type="text" id ="champ-lieu" placeholder="lieu (facultatif)"><br>
@@ -174,60 +174,61 @@
                 <div class="carte-recompense">
                     <img src="Movie.jpg" alt="Choix du film/jeu">
                     <p>Joker "Choix du film/jeu"</p>
-                    <button onclick="ObtenirRecompense('Choix', 10)">Acheter</button>
+                    <button onclick="ObtenirRecompense('Choix', 10)">10 pièces</button>
                 </div>
                 <div class="carte-recompense">
                     <img src="Massage.jpg" alt="Massage">
                     <p>Massage de 10 minutes></p>
-                    <button onclick="ObtenirRecompense('Massage', 20)">Acheter</button>
+                    <button onclick="ObtenirRecompense('Massage', 20)">20 pièces</button>
                 </div>
                 <div class="carte-recompense">
                     <img src="Breakfast.jpg" alt="Petit déjeuner">
                     <p>Petit déjeuner</p>
-                    <button onclick="ObtenirRecompense('Petit-dej', 25)">Acheter</button>
+                    <button onclick="ObtenirRecompense('Petit-dej', 25)">25 pièces</button>
                 </div>
                 <div class="carte-recompense">
                     <img src="Snack.jpg" alt="Snack Maison">
                     <p>Snack maison</P>
-                    <button onclick= "ObtenirRecompense('Snack', 30)">Acheter</button>
+                    <button onclick= "ObtenirRecompense('Snack', 30)">30 pièces</button>
                 </div>
                 <div class="carte-recompense">
                     <img src="Boisson.jpg" alt="Boisson maison">
                     <p>Boisson maison</p>
-                    <button onclick="ObtenirRecompense('Boisson', 30)">Acheter</button>
+                    <button onclick="ObtenirRecompense('Boisson', 30)">30 pièces</button>
                 </div><br>
                 <h4>Récompenses intermédiaires</h4><br>
                 <div class="carte-recompense">
                     <img src="Gâteau.jpg" alt="Gâteau entier">
                     <p>Gâteau entier</p>
-                    <button onclick="ObtenirRecompense('Gâteau', 50)">Acheter</button>
+                    <button onclick="ObtenirRecompense('Gâteau', 50)">50 pièces</button>
                 </div>
                 <div class="carte-recompense">
                     <img src="Repas.jpg" alt="Repas sur mesure">
                     <p>Repas sur mesure</p>
-                    <button onclick="ObtenirRecompense('Repas', 60)">Acheter</button>
+                    <button onclick="ObtenirRecompense('Repas', 60)">60 pièces</button>
                 </div>
                 <h4>Grosses récompenses</h4><br>
                 <div class="carte-recompense">
                     <img src="Soirée.jpg" alt="Soirée spéciale">
                     <p>Soirée spéciale</p>
-                    <button onclick="ObtenirRecompense('Soirée', 90)">Acheter</button>
+                    <button onclick="ObtenirRecompense('Soirée', 90)">90 pièces</button>
                 </div><br>
                 <h4>Récompenses bonus</h4><br>
                 <div class="carte-recompense">
                     <img src="Peluche.jpg" alt="Amigurumi">
                     <p>Amigurumi</p>
-                    <button onclick="ObtenirRecompense('Peluche', 500)">Acheter</button>
+                    <button onclick="ObtenirRecompense('Peluche', 500)">500 pièces</button>
                 </div>
                 <div class="carte-recompense">
                     <img src="Couverture.jpg" alt="Couverture en crochet">
                     <p>Couverture en crochet</p>
-                    <button onclick="ObtenirRecompense('Couverture', 1000)">Acheter</button>
+                    <button onclick="ObtenirRecompense('Couverture', 1000)">1000 pièces</button>
                 </div>
             </div>
             <ul id="liste-achats"></ul>
-        </div>
-        <button onclick="window.location.reload(true)" style="margin-top: 20px; font-size: 12px;">Actualiser l'application</button>
+        </div><br>
+        <button id="btn-notifs" onclick="activerNotifications()" style="margin-top: 15px; background-color: var(--orange-renard); color: white; border: none; border-radius: 10px; padding: 8px 14px; font-weight: bold; cursor: pointer;"> Activer les notifications</button><br>
+        <button onclick="window.location.reload(true)" style="margin-top: 15px; background-color: var(--orange-renard); color: white; border: none; border-radius: 10px; padding: 8px 14px; font-weight: bold; cursor: pointer;">Actualiser l'application</button>
     </section>
 
     <nav class="barre-bas">

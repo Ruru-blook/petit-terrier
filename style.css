@@ -336,3 +336,59 @@ select {
     padding: 6px 12px;
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
 }
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+html, body {
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+@media (max-width: 600px) {
+    /* Laisse de la place en haut pour le bouton Ambiance et le mini Pomodoro */
+    .entete-page {
+        padding: 55px 15px 20px 15px;
+    }
+
+    .entete-page h1 {
+        font-size: 19px;
+    }
+
+    .contenu {
+        padding: 0 12px;
+    }
+
+    /* Champs de formulaire bien alignés */
+    input, select {
+        width: 100%;
+        font-size: 16px; /* Évite le zoom automatique sur iPhone */
+    }
+
+    /* Barre du bas : les 6 onglets tiennent sans dépasser */
+    .barre-bas {
+        padding: 10px 4px;
+    }
+
+    .nav-btn {
+        font-size: 12px;
+        padding: 4px 2px;
+    }
+
+    /* Calendrier : 7 colonnes bien cadrées dans l'écran */
+    .jours-semaine {
+        font-size: 10px;
+        gap: 3px;
+    }
+
+    #grille-calendrier {
+        gap: 3px;
+    }
+
+    .case-jour {
+        padding: 12px 2px;
+        font-size: 13px;
+        border-radius: 8px;
+    }
+}

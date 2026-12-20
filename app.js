@@ -75,18 +75,18 @@ function ajouterTache() {
         return;
     }
 
-    let pointsXP = 10;
-    let gainPieces = 5;
+    let pointsXP = 5;
+    let gainPieces = 2;
     let badge = 'Facile';
 
     if (difficulte === 'moyen') {
-        pointsXP = 20;
-        gainPieces = 10;
+        pointsXP = 10;
+        gainPieces = 5;
         badge = 'Moyen';
     
     } else if (difficulte === 'difficile') {
-        pointsXP = 30;
-        gainPieces = 15;
+        pointsXP = 15;
+        gainPieces = 10;
         badge = "Difficile";
     }
 
