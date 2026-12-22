@@ -32,6 +32,7 @@ let pieces = 0;
 
 function gagnerXP(points, gainPieces = 10) {
     xp= xp + points;
+    pieces = Math.max(0, pieces + gainPieces);
 
     if (points > 0) {
         pieces = pieces + gainPieces;
@@ -41,6 +42,13 @@ function gagnerXP(points, gainPieces = 10) {
         xp = xp - 100;
         pieces = pieces + 20;
         alert('Bravo ! Tu passes au niveau supérieur (+ 20 pièces bonus) !')
+    } else if (xp < 0) {
+        if (niveau > 1) {
+            niveau = niveau - 1;
+            xp = 100 + xp;
+        } else {
+            xp = 0;
+        }
     }
     document.getElementById('texte-niveau').textContent = niveau;
     document.getElementById('texte-xp').textContent = xp;
@@ -91,14 +99,18 @@ function ajouterTache() {
     }
 
     const nouvelleLigne = document.createElement('li');
+    nouvelleLigne.dataset.xp = pointsXP;
+    nouvelleLigne.dataset.pieces = gainsPieces;
     nouvelleLigne.textContent = '[' + badge + ']' + categorie + ' : ' + titre + ' à ' + lieu + ' ( ' + date + ' ) ';
 
     nouvelleLigne.addEventListener('click', function(){
         if (nouvelleLigne.classList.contains('tache-faite')) {
-            return;
+            nouvelleLigne.classList.remove('tache-faite');
+            gagnerXP(-pointsXP, -gainPieces);
+        } else {
+            nouvelleLigne.classList.add('tache-faite');
+            gagnerXP (pointsXP, gainPieces);
         }
-        nouvelleLigne.classList.add('tache-faite');
-        gagnerXP (pointsXP, gainPieces);
     });
 
     document.getElementById('liste-taches').appendChild(nouvelleLigne);
@@ -576,6 +588,20 @@ async function chargerTout() {
         document.getElementById('texte-pieces').textContent = pieces;
         document.getElementById('liste-taches').innerHTML = d.tachesHTML || '';
         document.getElementById('liste-achats').innerHTML = d.achatsHTML || '';
+
+        document.querySelectorAll('#liste-taches li').forEach(ligne => {
+            const pts = Number(ligne.dataset.xp) || 20;
+            const pcs = Number(ligne.dataset.pieces) || 10;
+
+            ligne.addEventListener('click', function() {
+                if (ligne.classList.contains('tache-faite')) {
+                    ligne.classList.remove('tache-faite');
+                } else {
+                    ligne.classList.add('tache-faite');
+                    gagnerXP(pts, pcs);
+                }
+            })
+        })
 
         dessinerCalendrier();
         dessinerJour();
