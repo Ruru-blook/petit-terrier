@@ -97,7 +97,7 @@ function ajouterTache() {
 
     const nouvelleLigne = document.createElement('li');
     nouvelleLigne.dataset.xp = pointsXP;
-    nouvelleLigne.dataset.pieces = gainsPieces;
+    nouvelleLigne.dataset.pieces = gainPieces;
     nouvelleLigne.textContent = '[' + badge + ']' + categorie + ' : ' + titre + ' à ' + lieu + ' ( ' + date + ' ) ';
 
     nouvelleLigne.addEventListener('click', function(){
@@ -587,12 +587,13 @@ async function chargerTout() {
         document.getElementById('liste-achats').innerHTML = d.achatsHTML || '';
 
         document.querySelectorAll('#liste-taches li').forEach(ligne => {
-            const pts = Number(ligne.dataset.xp) || 20;
-            const pcs = Number(ligne.dataset.pieces) || 10;
+            const pts = Number(ligne.dataset.xp) || 5;
+            const pcs = Number(ligne.dataset.pieces) || 2;
 
             ligne.addEventListener('click', function() {
                 if (ligne.classList.contains('tache-faite')) {
                     ligne.classList.remove('tache-faite');
+                    gagnerXP (-pts, -pcs);
                 } else {
                     ligne.classList.add('tache-faite');
                     gagnerXP(pts, pcs);
