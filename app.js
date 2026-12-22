@@ -34,9 +34,6 @@ function gagnerXP(points, gainPieces = 10) {
     xp= xp + points;
     pieces = Math.max(0, pieces + gainPieces);
 
-    if (points > 0) {
-        pieces = pieces + gainPieces;
-    }
     if (xp >= 100) {
         niveau = niveau + 1;
         xp = xp - 100;
